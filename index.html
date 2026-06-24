@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LeetCode Metrics Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>LeetCode Metrics Dashboard</h1>
+    <p>Track your coding progress visually</p>
+  </header>
+
+  <section class="input-section">
+    <input type="text" id="usernameInput" placeholder="Enter LeetCode username" />
+    <button onclick="loadData()">Search</button>
+  </section>
+
+  <div id="dashboard" class="hidden">
+
+    <section class="stats-cards">
+      <div class="card easy">
+        <h3 id="easySolved">0</h3>
+        <p>Easy Solved</p>
+      </div>
+      <div class="card medium">
+        <h3 id="mediumSolved">0</h3>
+        <p>Medium Solved</p>
+      </div>
+      <div class="card hard">
+        <h3 id="hardSolved">0</h3>
+        <p>Hard Solved</p>
+      </div>
+      <div class="card total">
+        <h3 id="totalSolved">0</h3>
+        <p>Total Solved</p>
+      </div>
+    </section>
+
+    <section class="charts-section">
+      <div class="chart-box">
+        <h2>Difficulty Breakdown</h2>
+        <canvas id="difficultyChart"></canvas>
+      </div>
+      <div class="chart-box">
+        <h2>Monthly Submission Trend</h2>
+        <canvas id="trendChart"></canvas>
+      </div>
+    </section>
+
+    <section class="history-section">
+      <h2>Recent Submissions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Problem</th>
+            <th>Difficulty</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="submissionTable"></tbody>
+      </table>
+    </section>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
